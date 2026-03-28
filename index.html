@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed Abdou | UI/UX Designer</title>
+  <meta name="description"
+    content="Mohamed Abdou is a UI/UX Designer specializing in user research, interaction design, and creating intuitive digital experiences.">
+
+  <!-- Google Fonts: Outfit for a modern, tech-forward look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #6366f1;
+      --primary-hover: #4f46e5;
+      --bg-color: #0f172a;
+      --surface-color: #1e293b;
+      --surface-color-hover: #334155;
+      --text-color: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --accent-glow: rgba(99, 102, 241, 0.15);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-color: #f8fafc;
+      --surface-color: #ffffff;
+      --surface-color-hover: #f1f5f9;
+      --text-color: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    [lang="ar"] * {
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 8rem 0;
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 5rem 0;
+      }
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    [data-theme="light"] header {
+      background: rgba(248, 250, 252, 0.8);
+    }
+
+    nav {
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--primary-color);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary-color);
+      font-weight: 600;
+      transform: scale(1.05);
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--primary-color);
+      transform: scaleX(0);
+      transform-origin: right;
+      box-shadow: 0 0 15px var(--primary-color);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .theme-toggle,
+    .lang-toggle {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover,
+    .lang-toggle:hover {
+      background: var(--surface-color-hover);
+      border-color: var(--primary-color);
+    }
+
+    .lang-dropdown {
+      position: relative;
+    }
+
+    .lang-dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 0.5rem;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      display: none;
+      min-width: 140px;
+      overflow: hidden;
+      z-index: 1001;
+    }
+
+    .lang-dropdown-content.show {
+      display: block;
+    }
+
+    .lang-dropdown-item {
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+      text-align: left;
+    }
+
+    [dir="rtl"] .lang-dropdown-item {
+      text-align: right;
+    }
+
+    [dir="rtl"] .lang-toggle svg {
+      margin-left: 0;
+      margin-right: 4px;
+    }
+
+    [dir="rtl"] .lang-dropdown-content {
+      right: auto;
+      left: 0;
+    }
+
+    .lang-dropdown-item:hover {
+      background: var(--surface-color-hover);
+      color: var(--primary-color);
+    }
+
+    .lang-dropdown-item.active {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+    }
+
+    /* CV Button in Nav - The one that differs */
+    .nav-cv-btn {
+      padding: 6px 16px;
+      background: var(--primary-color);
+      color: white !important;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: var(--transition);
+      border: 1px solid var(--primary-color);
+      margin-left: 1rem;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 4px 15px -5px rgba(99, 102, 241, 0.4);
+    }
+
+    .nav-cv-btn:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 0 20px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    /* Section Component */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 3.5rem;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at center, var(--accent-glow), transparent 70%);
+      padding-top: 120px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: var(--accent-glow);
+      border: 1px solid var(--primary-color);
+      border-radius: 50px;
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--primary-color);
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary-color);
+      color: white;
+      border: 1px solid var(--primary-color);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary-color);
+      background: var(--accent-glow);
+      color: var(--primary-color);
+      transform: translateY(-2px);
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .about-image::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary-color), #818cf8);
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      filter: blur(40px);
+      opacity: 0.2;
+      animation: morph-glow 10s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    .about-image img {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      border: 4px solid var(--surface-color);
+      animation: morph 8s ease-in-out infinite, profile-float 6s ease-in-out infinite;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1;
+    }
+
+    .about-image img:hover {
+      transform: scale(1.05) rotate(2deg) translateY(-10px);
+      border-color: var(--primary-color);
+      box-shadow: 0 35px 70px -10px rgba(99, 102, 241, 0.4);
+    }
+
+    .about-text p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      padding: 2.5rem;
+      border-radius: 20px;
+      transition: var(--transition);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary-color);
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.2);
+    }
+
+    .skill-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .skill-card h3 svg {
+      color: var(--primary-color);
+    }
+
+    .skill-card p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+      gap: 2.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .projects-grid {
+        gap: 1.5rem;
+      }
+    }
+
+    .project-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary-color);
+      box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-img {
+      height: 240px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+
+    .project-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .project-card:hover .project-img img {
+      transform: scale(1.05);
+    }
+
+    .project-content {
+      padding: 2rem;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .project-content h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-content p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 2px;
+      background: var(--border-color);
+    }
+
+    [dir="rtl"] .timeline::before {
+      left: auto;
+      right: 0;
+    }
+
+    .timeline-item {
+      padding-left: 3rem;
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    [dir="rtl"] .timeline-item {
+      padding-left: 0;
+      padding-right: 3rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 0;
+      width: 14px;
+      height: 14px;
+      background: var(--primary-color);
+      border: 3px solid var(--bg-color);
+      border-radius: 50%;
+    }
+
+    [dir="rtl"] .timeline-item::before {
+      left: auto;
+      right: -7px;
+    }
+
+    .timeline-date {
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .timeline-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-company {
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .timeline-list li {
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Learning CTA */
+    .learning-cta {
+      background: var(--surface-color);
+      border-radius: 30px;
+      padding: 4rem;
+      text-align: center;
+      border: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .learning-cta::after {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 300px;
+      height: 300px;
+      background: var(--accent-glow);
+      filter: blur(80px);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .learning-cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .learning-cta p {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Contact Section */
+    .contact-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--primary-color);
+      background: var(--accent-glow);
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+
+    .contact-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .contact-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .contact-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .contact-cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-header h2 {
+        font-size: 1.8rem;
+      }
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      transition: var(--transition);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .contact-card:hover {
+      border-color: var(--primary-color);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(99, 102, 241, 0.2);
+    }
+
+    .contact-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--accent-glow);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      flex-shrink: 0;
+    }
+
+    .contact-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary-color);
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    @media (max-width: 500px) {
+      .contact-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
+        padding: 2rem 1.5rem;
+      }
+
+      [dir="rtl"] .contact-card {
+        align-items: center;
+        text-align: center;
+      }
+
+      .contact-info {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .contact-value {
+        font-size: 0.9rem;
+        word-break: break-all;
+        margin-top: 4px;
+      }
+
+      .contact-arrow {
+        display: none;
+      }
+    }
+
+    .contact-arrow {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .contact-card:hover .contact-arrow {
+      color: var(--primary-color);
+      transform: translateX(4px);
+    }
+
+    [dir="rtl"] .contact-card:hover .contact-arrow {
+      transform: translateX(-4px);
+    }
+
+    [dir="rtl"] .lang-dropdown-content {
+      right: auto;
+      left: 0;
+    }
+
+    /* Footer */
+    footer {
+      padding: 4rem 0;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .back-to-top {
+      margin-top: 1.5rem;
+      color: var(--primary-color);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    /* Mobile Styles */
+    @media (max-width: 992px) {
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .nav-links.active {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(15, 23, 42, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 7rem 2rem 2rem 2rem;
+        z-index: 998;
+        transform: translateY(-100%);
+        transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        text-align: center;
+        gap: 2rem;
+      }
+
+      [data-theme="light"] .nav-links.active {
+        background: rgba(248, 250, 252, 0.98);
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .nav-links a {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .nav-actions {
+        gap: 0.85rem;
+        z-index: 1001; /* Stay above menu */
+      }
+
+      .nav-actions {
+        gap: 0.85rem;
+      }
+
+      .lang-toggle {
+        padding: 6px 10px;
+      }
+    }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes profile-float {
+      0% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(1deg);
+      }
+
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+    }
+
+    @keyframes morph {
+
+      0%,
+      100% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      }
+
+      50% {
+        border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+      }
+    }
+
+    @keyframes morph-glow {
+
+      0%,
+      100% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        transform: scale(1);
+      }
+
+      50% {
+        border-radius: 40% 60% 50% 50% / 50% 50% 60% 40%;
+        transform: scale(1.1);
+        opacity: 0.4;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">Mohamed<span>Abdou</span></a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="learning.html">Learning</a>
+          <a href="#contact">Contact</a>
+          <a href="https://drive.google.com/uc?export=download&id=1wmTu3V6oeSfeWA288aaGc50zbHaBkm3d" target="_blank"
+            class="nav-cv-btn" id="nav-cv-btn" data-i18n="#nav-cv-btn">CV</a>
+        </div>
+        <div class="nav-actions">
+          <div class="lang-dropdown">
+            <button id="langDropdownBtn" class="lang-toggle">
+              <span>EN</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                style="margin-left: 4px;">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div id="langDropdownContent" class="lang-dropdown-content">
+              <div class="lang-dropdown-item active" data-lang="en">English (EN)</div>
+              <div class="lang-dropdown-item" data-lang="ar">العربية (AR)</div>
+              <div class="lang-dropdown-item" data-lang="de">Deutsch (DE)</div>
+            </div>
+          </div>
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon-icon">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+          <div id="hamburger" class="hamburger">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container fade-in">
+      <span class="hero-badge">UI/UX Designer</span>
+      <h1>Hi, I'm <span>Mohamed Abdou</span></h1>
+      <p>I design digital experiences that are intuitive, purposeful, and built around real user behavior. My background
+        in digital marketing gives me a unique edge &mdash; I don't just design interfaces, I design for outcomes.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary btn-projects" data-i18n=".hero-cta .btn-projects">View Projects</a>
+        <a href="#contact" class="btn btn-outline btn-contact" data-i18n=".hero-cta .btn-contact">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container fade-in">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="assets/images/profile.jpg" alt="Mohamed Abdou Profile Picture">
+        </div>
+        <div class="about-text">
+          <p>I'm Mohamed Abdou, a UI/UX Designer based in Egypt with roots in digital marketing. That background taught
+            me to think beyond aesthetics — to understand user psychology, conversion flows, and what makes people act.
+          </p>
+          <p>I specialize in user research, interaction design, and design systems. Every project I take on starts with
+            a question: what does this user actually need? From there I move through wireframing, prototyping, and
+            usability testing until the answer is built into the product itself.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container fade-in">
+      <h2 class="section-title">Skills & Toolkit</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m13.5 10.5 3.5 3.5-3.5 3.5" />
+              <path d="m10.5 10.5-3.5 3.5 3.5 3.5" />
+              <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>UI/UX Design</h3>
+          <p>Figma, Wireframing, Prototyping, User Research, Usability Testing, User Flows, Interaction Design,
+            Responsive Design</p>
+        </div>
+        <div class="skill-card">
+          <h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M3 9h18" />
+              <path d="M9 21V9" />
+            </svg>Design Systems</h3>
+          <p>Information Architecture, Design Tokens, Component Libraries, Design Thinking, WCAG, Accessibility</p>
+        </div>
+        <div class="skill-card">
+          <h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4" />
+              <path d="m4.93 4.93 2.83 2.83" />
+              <path d="M2 12h4" />
+              <path d="m4.93 19.07 2.83-2.83" />
+              <path d="M12 22v-4" />
+              <path d="m19.07 19.07-2.83-2.83" />
+              <path d="M22 12h-4" />
+              <path d="m19.07 4.93-2.83 2.83" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>AI Tools</h3>
+          <p>ChatGPT, Midjourney, Adobe Firefly, AI-powered Wireframing, CloudApp</p>
+        </div>
+        <div class="skill-card">
+          <h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18" />
+              <path d="m19 9-5 5-4-4-3 3" />
+            </svg>Analytics</h3>
+          <p>Google Analytics, Behavioral Analysis, Conversion Optimization, User Behavior Mapping</p>
+        </div>
+        <div class="skill-card">
+          <h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 8 6 6" />
+              <path d="m4 14 6-6 2-3" />
+              <path d="M2 5h12" />
+              <path d="M7 2h1" />
+              <path d="m22 22-5-10-5 10" />
+              <path d="m14 18h6" />
+            </svg>Languages</h3>
+          <p>Arabic (Native), English (Intermediate), German (Learning)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container fade-in">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div class="project-img">
+            <img src="assets/images/project1.jpg" alt="Propy Real Estate Platform">
+          </div>
+          <div class="project-content">
+            <span class="project-tag">Figma • 2025</span>
+            <h3>Propy — Real Estate Platform</h3>
+            <p>A comprehensive desktop web platform designed for property discovery and listings. Built after in-depth
+              user research, competitive benchmarking, and persona development. Features a full design system with Dark
+              Mode & Light Mode and WCAG-compliant colors.</p>
+            <a href="https://www.behance.net/gallery/243994611/Propy-Real-Estate-Platform-UIUX-Design" target="_blank"
+              class="btn btn-outline">View on Behance</a>
+          </div>
+        </div>
+        <!-- Project 2 -->
+        <div class="project-card">
+          <div class="project-img">
+            <img src="assets/images/project2.jpg" alt="VOXLY Menswear App">
+          </div>
+          <div class="project-content">
+            <span class="project-tag">Figma • 2026</span>
+            <h3>VOXLY — Menswear App</h3>
+            <p>A mobile shopping app crafted for the Gen-Z market. Designed an immersive Dark Mode interface aligned
+              with the brand's premium positioning. Includes a personalized feed, seamless product pages, and a
+              friction-reduced checkout flow.</p>
+            <a href="https://www.behance.net/gallery/245562375/VOXLY-Premium-Menswear-Shopping-App" target="_blank"
+              class="btn btn-outline">View on Behance</a>
+          </div>
+        </div>
+        <!-- Project 3 -->
+        <div class="project-card">
+          <div class="project-img">
+            <img src="assets/images/project3.png" alt="Arabian Cuisine App">
+          </div>
+          <div class="project-content">
+            <span class="project-tag">Figma • 2026</span>
+            <h3>Arabian Cuisine — Bilingual App</h3>
+            <p>A bilingual Arabic/English restaurant platform designed for two distinct audiences without compromising
+              visual coherence or clarity. Responsive across desktop and mobile with an optimized CTA structure and
+              cultural design system.</p>
+            <a href="https://www.behance.net/gallery/245818177/Arabian-Cuisine-Food-App-UIUX-Case-Study" target="_blank"
+              class="btn btn-outline">View on Behance</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container fade-in">
+      <h2 class="section-title">Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-date">January – July 2025 • Remote</span>
+          <h3 class="timeline-title">Personal Assistant & Digital Marketing Specialist</h3>
+          <span class="timeline-company">Law Firm Dr. Khaled Al-Tuwaijan</span>
+          <ul class="timeline-list">
+            <li>Management of personal and administrative tasks for the firm director</li>
+            <li>Oversight of all digital marketing operations including social media and content strategy</li>
+            <li>Support for daily business operations and customer communication</li>
+            <li>Gained practical experience with Saudi and Gulf market dynamics</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-date">March 2023 – March 2025 • Remote</span>
+          <h3 class="timeline-title">Freelance Digital Marketing Specialist</h3>
+          <span class="timeline-company">Self-employed</span>
+          <ul class="timeline-list">
+            <li>Applied behavioral analysis to optimize user journeys and identify friction points in digital funnels
+            </li>
+            <li>Translated campaign performance data into UX-informed design decisions</li>
+            <li>Developed comprehensive expertise in conversion funnels and cross-platform user behavior patterns</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-date">2023 • Egypt</span>
+          <h3 class="timeline-title">Digital Marketing Specialist</h3>
+          <span class="timeline-company">Builder Buddy's</span>
+          <ul class="timeline-list">
+            <li>Analyzed user engagement data to improve content strategy and interaction performance</li>
+            <li>Applied behavioral insights from analytics dashboards to optimize user-oriented content</li>
+            <li>Enhanced content performance through data-driven optimization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container fade-in">
+    <div class="learning-cta">
+      <h2>Learning Hub</h2>
+      <p>Carefully curated UI/UX learning resources to provide clear and useful content for beginners and those interested in the field.</p>
+      <a href="learning.html" class="btn btn-primary">Explore Resources</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container fade-in">
+      <div class="contact-wrapper">
+        <div class="contact-header">
+          <span class="section-tag" id="contact-tag">Let's Connect</span>
+          <h2 id="contact-heading">Have a project in mind?</h2>
+          <p id="contact-subtext">I'm open to new opportunities, collaborations, and conversations. Feel free to reach
+            out through any of the channels below.</p>
+        </div>
+        <div class="contact-cards-grid">
+          <a href="mailto:alamirmohamed66@gmail.com" class="contact-card">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label" data-i18n="email-label">Email</span>
+              <span class="contact-value">alamirmohamed66@gmail.com</span>
+            </div>
+            <svg class="contact-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/mohamed-abdou-293b85305" target="_blank" class="contact-card">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label" data-i18n="linkedin-label">LinkedIn</span>
+              <span class="contact-value">mohamed-abdou-293b85305</span>
+            </div>
+            <svg class="contact-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a href="https://www.behance.net/mohamedabdou57" target="_blank" class="contact-card">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 10h6" />
+                <path d="M4 14V6h4a3 3 0 0 1 0 6 3 3 0 0 1 0 6H4Z" />
+                <path d="M13 13.5a4 4 0 1 0 8 0v-1a4 4 0 0 0-4-4h-4v5Z" />
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label" data-i18n="behance-label">Behance</span>
+              <span class="contact-value">mohamedabdou57</span>
+            </div>
+            <svg class="contact-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a href="https://wa.me/201011868629" target="_blank" class="contact-card">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21l1.6-3.9a9.1 9.1 0 1 1 2.8 2.7l-4.4 1.2z" />
+                <path
+                  d="M17.5 14c-.3-.2-1.7-.8-2-.9s-.5-.1-.7.2c-.2.3-.8.9-1 1.1s-.3.2-.6.1-1.3-.5-2.4-1.5c-.9-.8-1.5-1.7-1.7-2s0-.5.1-.6.3-.3.4-.5.2-.3.3-.5 0-.4 0-.5c-.1-.1-.7-1.6-1-2.2-.3-.5-.6-.4-.7-.4h-.7c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.5 1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 2 .1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.3-.6-.4z" />
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label" data-i18n="whatsapp-label">WhatsApp</span>
+              <span class="contact-value">+20 101 186 8629</span>
+            </div>
+            <svg class="contact-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a href="https://drive.google.com/uc?export=download&id=1wmTu3V6oeSfeWA288aaGc50zbHaBkm3d" target="_blank"
+            class="contact-card">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label" data-i18n="cv-label">Download CV</span>
+              <span class="contact-value" data-i18n="cv-value">PDF — Updated 2026</span>
+            </div>
+            <svg class="contact-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Mohamed Abdou — All Rights Reserved.</p>
+      <div class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to Top &uarr;</div>
+    </div>
+  </footer>
+
+  <script>
+    const htmlElement = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggle');
+
+    const moonIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon-icon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    const sunIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sun-icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+
+    // Theme Management
+    const initialTheme = localStorage.getItem('theme') || 'dark';
+    htmlElement.setAttribute('data-theme', initialTheme);
+    themeToggleBtn.innerHTML = initialTheme === 'dark' ? moonIcon : sunIcon;
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = htmlElement.getAttribute('data-theme') || 'dark';
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      htmlElement.setAttribute('data-theme', newTheme);
+      themeToggleBtn.innerHTML = newTheme === 'dark' ? moonIcon : sunIcon;
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // Mobile Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        if (navLinks.classList.contains('active')) {
+          navLinks.classList.remove('active');
+        }
+      });
+    });
+
+    // Language Localization System
+    const langDropdownBtn = document.getElementById('langDropdownBtn');
+    const langDropdownContent = document.getElementById('langDropdownContent');
+    const langItems = document.querySelectorAll('.lang-dropdown-item');
+    let currentLang = localStorage.getItem('portfolio-lang') || 'en';
+
+    const translations = {
+      ar: {
+        ".nav-links a[href='#about']": "من أنا",
+        ".nav-links a[href='#skills']": "المهارات",
+        ".nav-links a[href='#projects']": "المشاريع",
+        ".nav-links a[href='#experience']": "الخبرة",
+        ".nav-links a[href='learning.html']": "التعلم",
+        ".nav-links a[href='#contact']": "تواصل معي",
+        ".hero-badge": "مصمم واجهة وتجربة المستخدم",
+        ".hero h1": "مرحباً، أنا <span>محمد عبده</span>",
+        ".hero p": "أصمم تجارب رقمية بديهية وهادفة ومبنية على سلوك المستخدم الحقيقي. خلفيتي في التسويق الرقمي تمنحني ميزة فريدة — أنا لا أصمم واجهات فقط، بل أصمم من أجل تحقيق النتائج.",
+        ".hero-cta .btn-projects": "عرض المشاريع",
+        ".hero-cta .btn-contact": "تواصل معي",
+        "#hero-cv-btn": "تحميل السيرة الذاتية",
+        "#nav-cv-btn": "السيرة الذاتية",
+        "#about .section-title": "من أنا",
+        "#about .about-text p:nth-child(1)": "أنا محمد عبده، مصمم واجهة وتجربة مستخدم مقيم في مصر ولدي جذور في التسويق الرقمي. علمتني هذه الخلفية التفكير فيما وراء الجماليات — لفهم سيكولوجية المستخدم وتدفقات التحويل وما الذي يجعل الناس يتصرفون.",
+        "#about .about-text p:nth-child(2)": "أنا متخصص في أبحاث المستخدم وتصميم التفاعل وأنظمة التصميم. يبدأ كل مشروع أقوم به بسؤال: ما الذي يحتاجه هذا المستخدم بالفعل؟ من هناك أنتقل من خلال الإطارات السلكية والنماذج الأولية واختبار قابلية الاستخدام حتى يتم بناء الإجابة في المنتج نفسه.",
+        "#skills .section-title": "المهارات والأدوات",
+        "#skills .skill-card:nth-child(1) h3": "تصميم UI/UX",
+        "#skills .skill-card:nth-child(1) p": "فيجما، الإطارات الأولية، النمذجة، أبحاث المستخدمين، مسارات المستخدم، تصميم التفاعل، التصميم المتجاوب",
+        "#skills .skill-card:nth-child(2) h3": "أنظمة التصميم",
+        "#skills .skill-card:nth-child(2) p": "هندسة المعلومات، رموز التصميم، مكتبات المكونات، التفكير التصميمي، الوصول الشامل",
+        "#skills .skill-card:nth-child(3) h3": "أدوات الذكاء الاصطناعي",
+        "#skills .skill-card:nth-child(3) p": "شات جي بي تي، ميدجيرني، أدوبي فايرفلاي، الإطارات الأولية بالذكاء الاصطناعي",
+        "#skills .skill-card:nth-child(4) h3": "التحليلات",
+        "#skills .skill-card:nth-child(4) p": "تحليلات جوجل، التحليل السلوكي، تحسين التحويل، تخطيط سلوك المستخدم",
+        "#skills .skill-card:nth-child(5) h3": "اللغات",
+        "#skills .skill-card:nth-child(5) p": "العربية (اللغة الأم)، الإنجليزية (متوسط)، الألمانية (في حالة تعلم)",
+        "#projects .section-title": "المشاريع المميزة",
+        "#projects .project-card:nth-child(1) h3": "Propy — منصة عقارية",
+        "#projects .project-card:nth-child(1) p": "منصة ويب مكتبية شاملة مصممة لاكتشاف العقارات والقوائم. تم تصميمها بعد أبحاث للمستخدم. تتميز بنظام تصميم كامل مع وضع داكن وفاتح.",
+        "#projects .project-card:nth-child(2) h3": "VOXLY — تطبيق ملابس رجالية",
+        "#projects .project-card:nth-child(2) p": "تطبيق تسوق للهاتف المحمول مصمم لجيل Gen-Z. تصميم واجهة وضع مظلمة غامرة تتماشى مع العلامة التجارية الفاخرة.",
+        "#projects .project-card:nth-child(3) h3": "المطبخ العربي — تطبيق ثنائي اللغة",
+        "#projects .project-card:nth-child(3) p": "منصة مطعم ثنائية اللغة العربية/الإنجليزية مصممة لجمهورين مختلفين دون المساومة على التماسك البصري.",
+        "#projects .btn-outline": "عرض على بييهانس",
+        "#experience .section-title": "الخبرة",
+        "#experience .timeline-item:nth-child(1) .timeline-date": "يناير – يوليو 2025 • عن بعد",
+        "#experience .timeline-item:nth-child(1) .timeline-title": "مساعد شخصي وأخصائي تسويق رقمي",
+        "#experience .timeline-item:nth-child(1) .timeline-company": "مكتب الدكتور خالد الطويان للمحاماه",
+        "#experience .timeline-item:nth-child(2) .timeline-date": "مارس 2023 – مارس 2025 • عن بعد",
+        "#experience .timeline-item:nth-child(2) .timeline-title": "أخصائي تسويق رقمي مستقل",
+        "#experience .timeline-item:nth-child(2) .timeline-company": "عمل حر",
+        "#experience .timeline-item:nth-child(3) .timeline-date": "2023 • مصر",
+        "#experience .timeline-item:nth-child(3) .timeline-title": "أخصائي تسويق رقمي",
+        "#experience .timeline-item:nth-child(3) .timeline-company": "بلدر باديز",
+        ".learning-cta h2": "مركز التعلم",
+        ".learning-cta p": "مصادر تعليمية مختارة بعناية في تصميم واجهة وتجربة المستخدم لتوفير محتوى واضح ومفيد للمبتدئين والمهتمين بالمجال.",
+        ".learning-cta .btn-primary": "استكشف المصادر",
+        ".logo": "محمد<span>عبده</span>",
+        "#experience .timeline-item:nth-child(1) .timeline-list li:nth-child(1)": "إدارة المهام الشخصية والإدارية لمدير المكتب",
+        "#experience .timeline-item:nth-child(1) .timeline-list li:nth-child(2)": "الإشراف على جميع عمليات التسويق الرقمي بما فيها وسائل التواصل الاجتماعي واستراتيجية المحتوى",
+        "#experience .timeline-item:nth-child(1) .timeline-list li:nth-child(3)": "دعم العمليات اليومية للمكتب والتواصل مع العملاء",
+        "#experience .timeline-item:nth-child(1) .timeline-list li:nth-child(4)": "اكتساب خبرة عملية في ديناميكيات السوق السعودي والخليجي",
+        "#experience .timeline-item:nth-child(2) .timeline-list li:nth-child(1)": "تطبيق التحليل السلوكي لتحسين مسارات المستخدم وتحديد نقاط الاحتكاك في القمع الرقمي",
+        "#experience .timeline-item:nth-child(2) .timeline-list li:nth-child(2)": "تحويل بيانات أداء الحملات إلى قرارات تصميم مستنيرة بتجربة المستخدم",
+        "#experience .timeline-item:nth-child(2) .timeline-list li:nth-child(3)": "تطوير خبرة شاملة في قمع التحويل وأنماط سلوك المستخدم عبر المنصات",
+        "#experience .timeline-item:nth-child(3) .timeline-list li:nth-child(1)": "تحليل بيانات تفاعل المستخدمين لتحسين استراتيجية المحتوى وأداء التفاعل",
+        "#experience .timeline-item:nth-child(3) .timeline-list li:nth-child(2)": "تطبيق الرؤى السلوكية من لوحات التحليلات لتحسين المحتوى الموجه للمستخدم",
+        "#experience .timeline-item:nth-child(3) .timeline-list li:nth-child(3)": "تعزيز أداء المحتوى من خلال التحسين المبني على البيانات",
+        "#contact-tag": "تواصل معي",
+        "#contact-heading": "هل لديك مشروع في ذهنك؟",
+        "#contact-subtext": "أنا منفتح على الفرص والتعاون الجديد. لا تتردد في التواصل معي عبر أي من القنوات أدناه.",
+        "[data-i18n='email-label']": "البريد الإلكتروني",
+        "[data-i18n='linkedin-label']": "لينكد إن",
+        "[data-i18n='behance-label']": "بيهانس",
+        "[data-i18n='whatsapp-label']": "واتساب",
+        "[data-i18n='cv-label']": "تحميل السيرة الذاتية",
+        "[data-i18n='cv-value']": "PDF — محدث 2026",
+        "footer p": "&copy; 2026 محمد عبده — جميع الحقوق محفوظة.",
+        ".back-to-top": "العودة للأعلى &uarr;"
+      },
+      de: {
+        ".nav-links a[href='#about']": "Über mich",
+        ".nav-links a[href='#skills']": "Fähigkeiten",
+        ".nav-links a[href='#projects']": "Projekte",
+        ".nav-links a[href='#experience']": "Erfahrung",
+        ".nav-links a[href='learning.html']": "Lernzentrum",
+        ".nav-links a[href='#contact']": "Kontakt",
+        ".hero-badge": "UI/UX Designer",
+        ".hero h1": "Hallo, ich bin <span>Mohamed Abdou</span>",
+        ".hero p": "Ich gestalte digitale Erlebnisse, die intuitiv, zielgerichtet und auf echtem Nutzerverhalten basieren. Mein Hintergrund im digitalen Marketing gibt mir einen einzigartigen Vorteil — ich gestalte nicht nur Oberflächen, sondern Ergebnisse.",
+        ".hero-cta .btn-projects": "Projekte anzeigen",
+        ".hero-cta .btn-contact": "Kontaktieren Sie mich",
+        "#hero-cv-btn": "Lebenslauf herunterladen",
+        "#nav-cv-btn": "Lebenslauf",
+        "#about .section-title": "Über mich",
+        "#about .about-text p:nth-child(1)": "Ich bin Mohamed Abdou, ein UI/UX-Designer mit Sitz in Ägypten und Wurzeln im digitalen Marketing. Dieser Hintergrund hat mich gelehrt, über die Ästhetik hinaus zu denken — die Nutzerpsychologie, Conversion-Flows und das, was Menschen zum Handeln bewegt, zu verstehen.",
+        "#about .about-text p:nth-child(2)": "Ich spezialisiere mich auf Nutzerforschung, Interaktionsdesign und Designsysteme. Jedes Projekt beginnt mit einer Frage: Was braucht dieser Nutzer wirklich? Von dort aus gehe ich über Wireframing, Prototyping und Usability-Tests, bis die Antwort im Produkt selbst verankert ist.",
+        "#skills .section-title": "Fähigkeiten & Toolkit",
+        "#skills .skill-card:nth-child(1) h3": "UI/UX Design",
+        "#skills .skill-card:nth-child(1) p": "Figma, Wireframing, Prototyping, Nutzerforschung, Usability-Tests, Nutzerflüsse, Interaktionsdesign, Responsive Design",
+        "#skills .skill-card:nth-child(2) h3": "Designsysteme",
+        "#skills .skill-card:nth-child(2) p": "Informationsarchitektur, Design-Tokens, Komponentenbibliotheken, Design Thinking, WCAG, Barrierefreiheit",
+        "#skills .skill-card:nth-child(3) h3": "KI-Tools",
+        "#skills .skill-card:nth-child(3) p": "ChatGPT, Midjourney, Adobe Firefly, KI-gestütztes Wireframing, CloudApp",
+        "#skills .skill-card:nth-child(4) h3": "Analytik",
+        "#skills .skill-card:nth-child(4) p": "Google Analytics, Verhaltensanalyse, Conversion-Optimierung, Nutzerverhaltens-Mapping",
+        "#skills .skill-card:nth-child(5) h3": "Sprachen",
+        "#skills .skill-card:nth-child(5) p": "Arabisch (Muttersprache), Englisch (Fortgeschritten), Deutsch (Lernend)",
+        "#projects .section-title": "Ausgewählte Projekte",
+        "#projects .project-card:nth-child(1) h3": "Propy — Immobilienplattform",
+        "#projects .project-card:nth-child(1) p": "Eine umfassende Desktop-Webplattform für die Immobiliensuche. Entwickelt nach eingehender Nutzerforschung. Mit Dark- & Light-Mode und WCAG-konformen Farben.",
+        "#projects .project-card:nth-child(2) h3": "VOXLY — Herrenmode-App",
+        "#projects .project-card:nth-child(2) p": "Eine mobile Shopping-App für den Gen-Z-Markt. Immersives Dark-Mode-Interface, ausgerichtet auf die Premium-Positionierung der Marke.",
+        "#projects .project-card:nth-child(3) h3": "Arabian Cuisine — Zweisprachige App",
+        "#projects .project-card:nth-child(3) p": "Zweisprachige Restaurantplattform für zwei unterschiedliche Zielgruppen, ohne die visuelle Kohärenz zu beeinträchtigen.",
+        "#projects .btn-outline": "Auf Behance anzeigen",
+        "#experience .section-title": "Erfahrung",
+        "#experience .timeline-item:nth-child(1) .timeline-date": "Januar – Juli 2025 • Remote",
+        "#experience .timeline-item:nth-child(1) .timeline-title": "Persönlicher Assistent & Marketing-Spezialist",
+        "#experience .timeline-item:nth-child(1) .timeline-company": "Anwaltskanzlei Dr. Khaled Al-Tuwaijan",
+        "#experience .timeline-item:nth-child(2) .timeline-date": "März 2023 – März 2025 • Remote",
+        "#experience .timeline-item:nth-child(2) .timeline-title": "Freelance Digital-Marketing-Spezialist",
+        "#experience .timeline-item:nth-child(2) .timeline-company": "Selbstständig",
+        "#experience .timeline-item:nth-child(3) .timeline-date": "2023 • Ägypten",
+        "#experience .timeline-item:nth-child(3) .timeline-title": "Digital-Marketing-Spezialist",
+        "#experience .timeline-item:nth-child(3) .timeline-company": "Builder Buddy's",
+        ".learning-cta h2": "Lernzentrum",
+        ".learning-cta p": "Sorgfältig kuratierte UI/UX-Lernressourcen, um Anfängern und Interessierten klare und nützliche Inhalte zu bieten.",
+        ".learning-cta .btn-primary": "Ressourcen erkunden",
+        ".logo": "Mohamed<span>Abdou</span>",
+        "#experience .timeline-item:nth-child(1) .timeline-list li:nth-child(1)": "Verwaltung persönlicher und administrativer Aufgaben für den Kanzleileiter",
+        "#experience .timeline-item:nth-child(1) .timeline-list li:nth-child(2)": "Leitung aller digitalen Marketingaktivitäten einschließlich Social Media und Content-Strategie",
+        "#experience .timeline-item:nth-child(1) .timeline-list li:nth-child(3)": "Unterstützung der täglichen Geschäftsabläufe und Kundenkommunikation",
+        "#experience .timeline-item:nth-child(1) .timeline-list li:nth-child(4)": "Praktische Erfahrung mit dem saudi-arabischen und Golfmarkt gesammelt",
+        "#experience .timeline-item:nth-child(2) .timeline-list li:nth-child(1)": "Verhaltensanalyse zur Optimierung der Nutzerreisen und Identifikation von Reibungspunkten in digitalen Funnels",
+        "#experience .timeline-item:nth-child(2) .timeline-list li:nth-child(2)": "Kampagnen-Performance-Daten in UX-informierte Designentscheidungen übersetzt",
+        "#experience .timeline-item:nth-child(2) .timeline-list li:nth-child(3)": "Umfassende Expertise in Conversion-Funnels und plattformübergreifendem Nutzerverhalten aufgebaut",
+        "#experience .timeline-item:nth-child(3) .timeline-list li:nth-child(1)": "Nutzer-Engagement-Daten analysiert, um Content-Strategie und Interaktionsleistung zu verbessern",
+        "#experience .timeline-item:nth-child(3) .timeline-list li:nth-child(2)": "Verhaltenserkenntnisse aus Analytics-Dashboards auf nutzerzentrierten Content angewendet",
+        "#experience .timeline-item:nth-child(3) .timeline-list li:nth-child(3)": "Content-Performance durch datengetriebene Optimierung gesteigert",
+        "#contact-tag": "Kontakt",
+        "#contact-heading": "Haben Sie ein Projekt?",
+        "#contact-subtext": "Ich bin offen für neue Möglichkeiten und Kooperationen. Kontaktieren Sie mich gerne über einen der folgenden Kanäle.",
+        "[data-i18n='email-label']": "E-Mail",
+        "[data-i18n='linkedin-label']": "LinkedIn",
+        "[data-i18n='behance-label']": "Behance",
+        "[data-i18n='whatsapp-label']": "WhatsApp",
+        "[data-i18n='cv-label']": "Lebenslauf herunterladen",
+        "[data-i18n='cv-value']": "PDF — Aktualisiert 2026",
+        "footer p": "&copy; 2026 Mohamed Abdou — Alle Rechte vorbehalten.",
+        ".back-to-top": "Zurück nach oben &uarr;"
+      }
+    };
+
+    const enDefaults = {};
+
+    function updateLanguage(lang) {
+      if (!translations[lang] && lang !== 'en') return;
+
+      currentLang = lang;
+      localStorage.setItem('portfolio-lang', lang);
+
+      const isRTL = lang === 'ar';
+      document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', lang);
+
+      // Update Button Text
+      langDropdownBtn.querySelector('span').textContent = lang.toUpperCase();
+
+      // Update active state in dropdown
+      langItems.forEach(item => {
+        item.classList.toggle('active', item.getAttribute('data-lang') === lang);
+      });
+
+      // Apply translations
+      const dict = translations[lang] || {};
+
+      if (lang === 'en') {
+        for (const [selector, originalText] of Object.entries(enDefaults)) {
+          const els = document.querySelectorAll(selector);
+          els.forEach(el => {
+            if (el) el.innerHTML = originalText;
+          });
+        }
+        document.querySelector('.logo').innerHTML = 'Mohamed<span>Abdou</span>';
+      } else {
+        // Store defaults first time
+        for (const selector of Object.keys(dict)) {
+          const els = document.querySelectorAll(selector);
+          els.forEach(el => {
+            if (el && !enDefaults[selector]) {
+              enDefaults[selector] = el.innerHTML;
+            }
+            if (el) el.innerHTML = dict[selector];
+          });
+        }
+        if (dict.logo) document.querySelector('.logo').innerHTML = dict.logo;
+      }
+    }
+
+    langDropdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langDropdownContent.classList.toggle('show');
+    });
+
+    langItems.forEach(item => {
+      item.addEventListener('click', () => {
+        updateLanguage(item.getAttribute('data-lang'));
+        langDropdownContent.classList.remove('show');
+      });
+    });
+
+    document.addEventListener('click', () => {
+      langDropdownContent.classList.remove('show');
+    });
+
+    // Scroll Animations
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+    const appearOnScroll = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('appear');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+
+    // Active Section Highlighting
+    const activeSections = document.querySelectorAll('section[id]');
+    const navLinksForScroll = document.querySelectorAll('.nav-links a[href^="#"]');
+    const scrollObserverOptions = { rootMargin: '-20% 0px -70% 0px' };
+
+    const scrollObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinksForScroll.forEach(item => {
+            item.classList.toggle('active', item.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, scrollObserverOptions);
+
+    activeSections.forEach(section => scrollObserver.observe(section));
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY < 200) navLinksForScroll.forEach(item => item.classList.remove('active'));
+    });
+
+    // Initialize
+    updateLanguage(currentLang);
+  </script>
+</body>
+
+</html>

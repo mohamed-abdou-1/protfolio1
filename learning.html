@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Hub | Mohamed Abdou - UI/UX Designer</title>
+  <meta name="description" content="Master the UI/UX design process and methodology through our curated resources, videos, and articles.">
+  
+  <!-- Google Fonts: Outfit for a modern, tech-forward look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-color: #6366f1;
+      --primary-hover: #4f46e5;
+      --bg-color: #0f172a;
+      --surface-color: #1e293b;
+      --surface-color-hover: #334155;
+      --text-color: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --accent-glow: rgba(99, 102, 241, 0.15);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-color: #f8fafc;
+      --surface-color: #ffffff;
+      --surface-color-hover: #f1f5f9;
+      --text-color: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    [lang="ar"] * {
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    [data-theme="light"] header {
+      background: rgba(248, 250, 252, 0.8);
+    }
+
+    nav {
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--primary-color);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary-color);
+      font-weight: 600;
+      transform: scale(1.05);
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: var(--transition);
+      display: inline-block;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--primary-color);
+      transform: scaleX(0);
+      transform-origin: right;
+      box-shadow: 0 0 15px var(--primary-color);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .theme-toggle, .lang-toggle {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover, .lang-toggle:hover {
+      background: var(--surface-color-hover);
+      border-color: var(--primary-color);
+    }
+
+    .lang-dropdown {
+      position: relative;
+    }
+
+    .lang-dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 0.5rem;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+      display: none;
+      min-width: 140px;
+      overflow: hidden;
+      z-index: 1001;
+    }
+
+    .lang-dropdown-content.show {
+      display: block;
+    }
+
+    .lang-dropdown-item {
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+      text-align: left;
+    }
+
+    [dir="rtl"] .lang-dropdown-item {
+      text-align: right;
+    }
+
+    [dir="rtl"] .lang-toggle svg {
+      margin-left: 0;
+      margin-right: 4px;
+    }
+
+    [dir="rtl"] .lang-dropdown-content {
+      right: auto;
+      left: 0;
+    }
+
+    .lang-dropdown-item:hover {
+      background: var(--surface-color-hover);
+      color: var(--primary-color);
+    }
+
+    .lang-dropdown-item.active {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+    }
+
+    /* CV Button in Nav - The one that differs */
+    .nav-cv-btn {
+      padding: 6px 16px;
+      background: var(--primary-color);
+      color: white !important;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: var(--transition);
+      border: 1px solid var(--primary-color);
+      margin-left: 1rem;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 4px 15px -5px rgba(99, 102, 241, 0.4);
+    }
+
+    .nav-cv-btn:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 0 20px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    /* CV Button in Nav - The one that differs */
+    .nav-cv-btn {
+      padding: 6px 16px;
+      background: var(--primary-color);
+      color: white !important;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: var(--transition);
+      border: 1px solid var(--primary-color);
+      margin-left: 1rem;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 4px 15px -5px rgba(99, 102, 241, 0.4);
+    }
+
+    .nav-cv-btn:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 0 20px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    /* Learning Hub Hero */
+    .learning-hero {
+      padding: 160px 0 80px;
+      text-align: center;
+      background: radial-gradient(circle at top center, var(--accent-glow), transparent 70%);
+    }
+
+    .learning-hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+
+    .learning-hero p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1.1rem;
+    }
+
+    /* Learning Tabs */
+    .learning-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .tab-btn {
+      padding: 12px 24px;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 50px;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary-color);
+      color: var(--text-color);
+    }
+
+    .tab-btn.active {
+      background: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Learning Content */
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .learning-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .learning-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary-color);
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+    }
+
+    .card-type {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .learning-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .learning-card p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 10px 20px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: white;
+    }
+
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--primary-color);
+      background: var(--accent-glow);
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-top: 1rem;
+      display: inline-block;
+    }
+
+    /* RTL SVG Spacing */
+    [dir="rtl"] .btn-outline svg {
+      margin-right: 0;
+      margin-left: 8px;
+    }
+    [dir="ltr"] .btn-outline svg {
+      margin-left: 0;
+      margin-right: 8px;
+    }
+
+    /* Contact Section Styles */
+    .contact-section {
+      padding: 100px 0;
+      border-top: 1px solid var(--border-color);
+    }
+    .contact-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .contact-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--primary-color);
+      background: var(--accent-glow);
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    .contact-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+    .contact-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 600px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-header h2 { font-size: 1.8rem; }
+    }
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      transition: var(--transition);
+      text-decoration: none;
+      color: inherit;
+    }
+    .contact-card:hover {
+      border-color: var(--primary-color);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(99,102,241,0.2);
+    }
+    .contact-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--accent-glow);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      flex-shrink: 0;
+    }
+    .contact-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .contact-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary-color);
+    }
+    .contact-value {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+    .contact-arrow {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    @media (max-width: 500px) {
+      .contact-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
+        padding: 2rem 1.5rem;
+      }
+
+      [dir="rtl"] .contact-card {
+        align-items: center;
+        text-align: center;
+      }
+
+      .contact-info {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .contact-value {
+        font-size: 0.9rem;
+        word-break: break-all;
+        margin-top: 4px;
+      }
+
+      .contact-arrow {
+        display: none;
+      }
+    }
+
+    .contact-card:hover .contact-arrow {
+      color: var(--primary-color);
+      transform: translateX(4px);
+    }
+    [dir="rtl"] .contact-card:hover .contact-arrow {
+      transform: translateX(-4px);
+    }
+
+    /* Footer */
+    footer {
+      padding: 4rem 1.5rem;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .back-to-top {
+      display: inline-block;
+      margin-top: 1.5rem;
+      color: var(--primary-color);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .learning-hero h1 { font-size: 2.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .learning-grid { grid-template-columns: 1fr; }
+      
+      .nav-links.active {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(15, 23, 42, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 7rem 2rem 2rem 2rem;
+        z-index: 998;
+        transform: translateY(-100%);
+        transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        text-align: center;
+        gap: 2rem;
+      }
+
+      [data-theme="light"] .nav-links.active {
+        background: rgba(248, 250, 252, 0.98);
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .nav-links a {
+        font-size: 1.5rem;
+        font-weight: 600;
+        padding: 0.5rem 0;
+      }
+
+      .nav-actions {
+        gap: 0.85rem;
+        z-index: 1001; /* Stay above menu */
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">Mohamed<span>Abdou</span></a>
+        <div class="nav-links">
+          <a href="index.html#about">About</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="learning.html" class="active">Learning</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="https://drive.google.com/uc?export=download&id=1wmTu3V6oeSfeWA288aaGc50zbHaBkm3d" target="_blank"
+            class="nav-cv-btn" id="nav-cv-btn" data-i18n="#nav-cv-btn">CV</a>
+        </div>
+        <div class="nav-actions">
+          <div class="lang-dropdown">
+            <button id="langDropdownBtn" class="lang-toggle">
+              <span>EN</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="langDropdownContent" class="lang-dropdown-content">
+              <div class="lang-dropdown-item active" data-lang="en">English (EN)</div>
+              <div class="lang-dropdown-item" data-lang="ar">العربية (AR)</div>
+              <div class="lang-dropdown-item" data-lang="de">Deutsch (DE)</div>
+            </div>
+          </div>
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon-icon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <div id="hamburger" class="hamburger">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="learning-hero">
+    <div class="container fade-in">
+      <h1>Learning Hub</h1>
+      <p>Carefully curated UI/UX learning resources to provide clear and useful content for beginners and those interested in the field.</p>
+      
+      <div class="learning-tabs">
+        <button class="tab-btn active" data-tab="resources">Resources</button>
+        <button class="tab-btn" data-tab="videos">Videos</button>
+        <button class="tab-btn" data-tab="articles">Articles</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="learning-content">
+    <div class="container">
+      
+      <!-- Resources Tab -->
+      <div id="resources" class="tab-content active">
+        <div class="learning-grid">
+          <div class="learning-card">
+            <span class="card-type card-type-pdf">PDF Guide</span>
+            <h3>46 Essential UI/UX Design Phrases</h3>
+            <p>A comprehensive guide to the most important UI/UX design principles and terminology used in the industry.</p>
+            <div class="card-footer">
+              <a href="#" class="btn-outline">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download PDF
+              </a>
+              <span class="status-note">Coming Soon - Upload your PDF to enable download</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Videos Tab -->
+      <div id="videos" class="tab-content">
+        <div class="learning-grid" id="videos-container">
+          <!-- Populated by JS for complete content -->
+        </div>
+      </div>
+
+      <!-- Articles Tab -->
+      <div id="articles" class="tab-content">
+        <div class="learning-grid" id="articles-container">
+          <!-- Populated by JS for complete content -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="container fade-in">
+      <div class="contact-wrapper">
+        <div class="contact-header">
+          <span class="section-tag" id="contact-tag">Let's Connect</span>
+          <h2 id="contact-heading">Have a project in mind?</h2>
+          <p id="contact-subtext">I'm open to new opportunities, collaborations, and conversations. Feel free to reach out through any of the channels below.</p>
+        </div>
+        <div class="contact-grid">
+          <a href="mailto:alamirmohamed66@gmail.com" class="contact-card">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label" data-i18n="email-label">Email</span>
+              <span class="contact-value">alamirmohamed66@gmail.com</span>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/mohamed-abdou-293b85305" target="_blank" class="contact-card">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label" data-i18n="linkedin-label">LinkedIn</span>
+              <span class="contact-value">mohamed-abdou-293b85305</span>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="https://www.behance.net/mohamedabdou57" target="_blank" class="contact-card">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10h6"/><path d="M4 14V6h4a3 3 0 0 1 0 6 3 3 0 0 1 0 6H4Z"/><path d="M13 13.5a4 4 0 1 0 8 0v-1a4 4 0 0 0-4-4h-4v5Z"/></svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label" data-i18n="behance-label">Behance</span>
+              <span class="contact-value">mohamedabdou57</span>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="https://wa.me/201011868629" target="_blank" class="contact-card">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-3.9a9.1 9.1 0 1 1 2.8 2.7l-4.4 1.2z"/><path d="M17.5 14c-.3-.2-1.7-.8-2-.9s-.5-.1-.7.2c-.2.3-.8.9-1 1.1s-.3.2-.6.1-1.3-.5-2.4-1.5c-.9-.8-1.5-1.7-1.7-2s0-.5.1-.6.3-.3.4-.5.2-.3.3-.5 0-.4 0-.5c-.1-.1-.7-1.6-1-2.2-.3-.5-.6-.4-.7-.4h-.7c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.5 1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 2 .1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.3-.6-.4z"/></svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label" data-i18n="whatsapp-label">WhatsApp</span>
+              <span class="contact-value" data-i18n="whatsapp-value">+201011868629</span>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Mohamed Abdou — All Rights Reserved.</p>
+      <div class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to Top &uarr;</div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme Management
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        if(navLinks.classList.contains('active')) {
+          navLinks.classList.remove('active');
+        }
+      });
+    });
+
+    // Consolidated Content Data with Translations
+    const contentData = {
+      en: {
+        videos: [
+          { title: "My Complete UI/UX Design Process for 2025", author: "Design Creator", url: "https://www.youtube.com/watch?v=rUUaNWD_wNs", desc: "Step-by-step walkthrough of a professional UI/UX design workflow" },
+          { title: "The 2025 UI/UX Crash Course for Beginners", author: "Design Academy", url: "https://www.youtube.com/watch?v=cvm_ECH94x4", desc: "Complete beginner guide to UI/UX design and Figma" },
+          { title: "The Design Thinking Process", author: "IDEO U", url: "https://www.youtube.com/watch?v=McTh-xzxfRE", desc: "7 phases of design thinking explained by industry experts" },
+          { title: "UX Design Methodology Master Class", author: "Design Institute", url: "https://www.youtube.com/watch?v=OdkkzDg2KnI", desc: "Deep dive into UX principles and practitioner's guide" },
+          { title: "Advanced Interaction Design", author: "Nielsen Norman Group", url: "https://www.youtube.com/watch?v=jV8B24rSMMw", desc: "Advanced techniques for creating intuitive user interactions" },
+          { title: "Design Systems Masterclass", author: "Academy", url: "https://www.youtube.com/watch?v=xYkz0eRTKS0", desc: "Building scalable and maintainable design systems" },
+          { title: "Accessibility in UX Design", author: "WebAIM", url: "https://www.youtube.com/watch?v=c9Wg6Cb_YlU", desc: "Creating inclusive and accessible digital experiences" },
+          { title: "User Research Methods", author: "UX Collective", url: "https://www.youtube.com/watch?v=FTHMbqJJHWY", desc: "Comprehensive guide to conducting effective user research" }
+        ],
+        articles: [
+          { title: "The Complete UX Design Process", author: "Konrad", url: "https://www.konrad.com/research/ux-design-process", desc: "Comprehensive guide to the UX design process and human-centered solutions" },
+          { title: "Learn UI/UX Design in 2025", author: "Takaz Cao (Medium)", url: "https://medium.com/@Takazcao/learn-ui-ux-design-in-2025-a-step-by-step-guide-bff8c2cfb120", desc: "Step-by-step roadmap for becoming a UI/UX designer in 2025" },
+          { title: "Interaction Design Process", author: "Interaction Design Foundation", url: "https://ixdf.org/literature/topics/interaction-design-process", desc: "Understanding the 5 stages of interactive design process" },
+          { title: "Figma Design Resources", author: "Figma", url: "https://www.figma.com/resource-library/interaction-design/", desc: "Official Figma resources for interaction design and prototyping" },
+          { title: "UX Design Process Guide", author: "DesignLab", url: "https://www.designlab.com/blog/ux-design-process", desc: "In-depth guide to the complete UX design process" },
+          { title: "Interaction Design Principles", author: "Appinio", url: "https://www.appinio.com/en/blog/interaction-design", desc: "Key principles for creating engaging user interactions" }
+        ]
+      },
+      ar: {
+        videos: [
+          { title: "عملية تصميم UI/UX الشاملة لعام 2025", author: "Design Creator", url: "https://www.youtube.com/watch?v=rUUaNWD_wNs", desc: "شرح خطوة بخطوة لسير عمل تصميم واجهة وتجربة المستخدم الاحترافي" },
+          { title: "دورة UI/UX المكثفة للمبتدئين 2025", author: "Design Academy", url: "https://www.youtube.com/watch?v=cvm_ECH94x4", desc: "دليل كامل للمبتدئين لتصميم UI/UX واستخدام برنامج فيجما" },
+          { title: "عملية التفكير التصميمي", author: "IDEO U", url: "https://www.youtube.com/watch?v=McTh-xzxfRE", desc: "شرح مراحل التفكير التصميمي السبع من قبل خبراء الصناعة" },
+          { title: "ماستر كلاس منهجية تصميم تجربة المستخدم", author: "Design Institute", url: "https://www.youtube.com/watch?v=OdkkzDg2KnI", desc: "غوص عميق في مبادئ تجربة المستخدم ودليل الممارسين" },
+          { title: "تصميم التفاعل المتقدم", author: "Nielsen Norman Group", url: "https://www.youtube.com/watch?v=jV8B24rSMMw", desc: "تقنيات متقدمة لإنشاء تفاعلات مستخدم بديهية وسلسة" },
+          { title: "ماستر كلاس أنظمة التصميم", author: "Academy", url: "https://www.youtube.com/watch?v=xYkz0eRTKS0", desc: "بناء أنظمة تصميم قابلة للتوسع وسهلة الصيانة" },
+          { title: "إمكانية الوصول في تصميم تجربة المستخدم", author: "WebAIM", url: "https://www.youtube.com/watch?v=c9Wg6Cb_YlU", desc: "إنشاء تجارب رقمية شاملة وسهلة الوصول للجميع" },
+          { title: "طرق البحث عن المستخدم", author: "UX Collective", url: "https://www.youtube.com/watch?v=FTHMbqJJHWY", desc: "دليل شامل لإجراء أبحاث مستخدم فعالة ومثمرة" }
+        ],
+        articles: [
+          { title: "عملية تصميم تجربة المستخدم الكاملة", author: "Konrad", url: "https://www.konrad.com/research/ux-design-process", desc: "دليل شامل لعملية تصميم تجربة المستخدم والحلول المتمحورة حول الإنسان" },
+          { title: "تعلم تصميم UI/UX في عام 2025", author: "Takaz Cao (Medium)", url: "https://medium.com/@Takazcao/learn-ui-ux-design-in-2025-a-step-by-step-guide-bff8c2cfb120", desc: "خارطة طريق خطوة بخطوة لتصبح مصمم واجهة وتجربة مستخدم في 2025" },
+          { title: "عملية تصميم التفاعل", author: "Interaction Design Foundation", url: "https://ixdf.org/literature/topics/interaction-design-process", desc: "فهم المراحل الخمس لعملية التصميم التفاعلي" },
+          { title: "مصادر تصميم فيجما", author: "Figma", url: "https://www.figma.com/resource-library/interaction-design/", desc: "مصادر فيجما الرسمية لتصميم التفاعل والنمذجة" },
+          { title: "دليل عملية تصميم تجربة المستخدم", author: "DesignLab", url: "https://www.designlab.com/blog/ux-design-process", desc: "دليل متعمق لعملية تصميم تجربة المستخدم الشاملة" },
+          { title: "مبادئ تصميم التفاعل", author: "Appinio", url: "https://www.appinio.com/en/blog/interaction-design", desc: "المبادئ الأساسية لإنشاء تفاعلات مستخدم جذابة وفعالة" }
+        ]
+      },
+      de: {
+        videos: [
+          { title: "Mein kompletter UI/UX Design Prozess für 2025", author: "Design Creator", url: "https://www.youtube.com/watch?v=rUUaNWD_wNs", desc: "Schritt-für-Schritt-Anleitung eines professionellen UI/UX Design Workflows" },
+          { title: "UI/UX Crashkurs für Anfänger 2025", author: "Design Academy", url: "https://www.youtube.com/watch?v=cvm_ECH94x4", desc: "Vollständiger Leitfaden für UI/UX-Design und Figma" },
+          { title: "Der Design Thinking Prozess", author: "IDEO U", url: "https://www.youtube.com/watch?v=McTh-xzxfRE", desc: "Die 7 Phasen des Design Thinking von Experten erklärt" },
+          { title: "UX Design Methodik Masterclass", author: "Design Institute", url: "https://www.youtube.com/watch?v=OdkkzDg2KnI", desc: "Tiefes Eintauchen in UX-Prinzipien und Leitfaden für Praktiker" },
+          { title: "Fortgeschrittenes Interaction Design", author: "Nielsen Norman Group", url: "https://www.youtube.com/watch?v=jV8B24rSMMw", desc: "Fortgeschrittene Techniken für intuitive Benutzerinteraktionen" },
+          { title: "Design Systems Masterclass", author: "Academy", url: "https://www.youtube.com/watch?v=xYkz0eRTKS0", desc: "Aufbau skalierbarer und wartbarer Design-Systeme" },
+          { title: "Barrierefreiheit im UX-Design", author: "WebAIM", url: "https://www.youtube.com/watch?v=c9Wg6Cb_YlU", desc: "Erlebbarkeit inklusiver und barrierefreier digitaler Produkte" },
+          { title: "Methoden der Nutzerforschung", author: "UX Collective", url: "https://www.youtube.com/watch?v=FTHMbqJJHWY", desc: "Umfassender Leitfaden zur Durchführung effektiver Nutzerforschung" }
+        ],
+        articles: [
+          { title: "Der komplette UX-Design-Prozess", author: "Konrad", url: "https://www.konrad.com/research/ux-design-process", desc: "Umfassender Leitfaden zum UX-Designprozess und menschzentrierten Lösungen" },
+          { title: "UI/UX Design lernen im Jahr 2025", author: "Takaz Cao (Medium)", url: "https://medium.com/@Takazcao/learn-ui-ux-design-in-2025-a-step-by-step-guide-bff8c2cfb120", desc: "Schritt-für-Schritt-Fahrplan zum UI/UX-Designer im Jahr 2025" },
+          { title: "Interaction Design Prozess", author: "Interaction Design Foundation", url: "https://ixdf.org/literature/topics/interaction-design-process", desc: "Die 5 Phasen des interaktiven Designprozesses verstehen" },
+          { title: "Figma Design Ressourcen", author: "Figma", url: "https://www.figma.com/resource-library/interaction-design/", desc: "Offizielle Figma-Ressourcen für Interaktionsdesign und Prototyping" },
+          { title: "Leitfaden zum UX-Design-Prozess", author: "DesignLab", url: "https://www.designlab.com/blog/ux-design-process", desc: "Detaillierter Leitfaden zum vollständigen UX-Designprozess" },
+          { title: "Prinzipien des Interaktionsdesigns", author: "Appinio", url: "https://www.appinio.com/en/blog/interaction-design", desc: "Schlüsselprinzipien für ansprechende Benutzerinteraktionen" }
+        ]
+      }
+    };
+
+    // Theme Management
+    const htmlElement = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const moonIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon-icon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    const sunIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sun-icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+
+    const initialTheme = localStorage.getItem('theme') || 'dark';
+    htmlElement.setAttribute('data-theme', initialTheme);
+    if (themeToggleBtn) themeToggleBtn.innerHTML = initialTheme === 'dark' ? moonIcon : sunIcon;
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = htmlElement.getAttribute('data-theme') || 'dark';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        htmlElement.setAttribute('data-theme', newTheme);
+        themeToggleBtn.innerHTML = newTheme === 'dark' ? moonIcon : sunIcon;
+        localStorage.setItem('theme', newTheme);
+      });
+    }
+
+    // Language Localization System
+    const langDropdownBtn = document.getElementById('langDropdownBtn');
+    const langDropdownContent = document.getElementById('langDropdownContent');
+    const langItems = document.querySelectorAll('.lang-dropdown-item');
+    let currentLanguage = localStorage.getItem('portfolio-lang') || 'en';
+
+    const translations = {
+      ar: {
+        ".nav-links a[href='index.html#about']": "من أنا",
+        ".nav-links a[href='index.html#skills']": "المهارات",
+        ".nav-links a[href='index.html#projects']": "المشاريع",
+        ".nav-links a[href='index.html#experience']": "الخبرة",
+        ".nav-links a[href='learning.html']": "التعلم",
+        ".nav-links a[href='index.html#contact']": "تواصل معي",
+        "#nav-cv-btn": "السيرة الذاتية",
+        ".learning-hero h1": "مركز التعلم",
+        ".learning-hero p": "مصادر تعليمية مختارة بعناية في تصميم واجهة وتجربة المستخدم لتوفير محتوى واضح ومفيد للمبتدئين والمهتمين بالمجال.",
+        ".tab-btn[data-tab='resources']": "المصادر",
+        ".tab-btn[data-tab='videos']": "الفيديوهات",
+        ".tab-btn[data-tab='articles']": "المقالات",
+        "#resources h3": "46 جملة أساسية في تصميم UI/UX",
+        "#resources p": "دليل شامل لمبادئ ومصطلحات تصميم واجهة وتجربة المستخدم الأساسية.",
+        "#resources .btn-outline": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"margin-left: 8px;\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>تحميل PDF",
+        "#resources .status-note": "قريباً - ارفع ملف PDF الخاص بك لتفعيل التحميل",
+        "footer p": "&copy; 2026 محمد عبده — جميع الحقوق محفوظة.",
+        ".back-to-top": "العودة للأعلى &uarr;",
+        ".logo": "محمد<span>عبده</span>",
+        "#contact-tag": "تواصل معي",
+        "#contact-heading": "هل لديك مشروع في ذهنك؟",
+        "#contact-subtext": "أنا منفتح على الفرص والتعاون الجديد. لا تتردد في التواصل معي عبر أي من القنوات أدناه.",
+        "[data-i18n='email-label']": "البريد الإلكتروني",
+        "[data-i18n='linkedin-label']": "لينكد إن",
+        "[data-i18n='behance-label']": "بيهانس",
+        "[data-i18n='whatsapp-label']": "واتساب",
+        "[data-i18n='whatsapp-value']": "تواصل عبر واتساب"
+      },
+      de: {
+        ".nav-links a[href='index.html#about']": "Über mich",
+        ".nav-links a[href='index.html#skills']": "Fähigkeiten",
+        ".nav-links a[href='index.html#projects']": "Projekte",
+        ".nav-links a[href='index.html#experience']": "Erfahrung",
+        ".nav-links a[href='learning.html']": "Lernzentrum",
+        ".nav-links a[href='index.html#contact']": "Kontakt",
+        "#nav-cv-btn": "Lebenslauf",
+        ".learning-hero h1": "Lernzentrum",
+        ".learning-hero p": "Sorgfältig kuratierte UI/UX-Lernressourcen, um Anfängern und Interessierten klare und nützliche Inhalte zu bieten.",
+        ".tab-btn[data-tab='resources']": "Ressourcen",
+        ".tab-btn[data-tab='videos']": "Videos",
+        ".tab-btn[data-tab='articles']": "Artikel",
+        "#resources h3": "46 Essentielle UI/UX Sätze",
+        "#resources p": "Ein umfassender Leitfaden zu den wichtigsten UI/UX Design Prinzipien und Fachbegriffen.",
+        "#resources .btn-outline": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"margin-right: 8px;\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>PDF herunterladen",
+        "#resources .status-note": "Demnächst verfügbar - Laden Sie Ihre PDF-Datei hoch, um den Download zu aktivieren",
+        "footer p": "&copy; 2026 Mohamed Abdou — Alle Rechte vorbehalten.",
+        ".back-to-top": "Zurück nach oben &uarr;",
+        ".logo": "Mohamed<span>Abdou</span>",
+        "#contact-tag": "Kontakt",
+        "#contact-heading": "Haben Sie ein Projekt?",
+        "#contact-subtext": "Ich bin offen für neue Möglichkeiten und Kooperationen. Kontaktieren Sie mich gerne über einen der folgenden Kanäle.",
+        "[data-i18n='email-label']": "E-Mail",
+        "[data-i18n='linkedin-label']": "LinkedIn",
+        "[data-i18n='behance-label']": "Behance",
+        "[data-i18n='whatsapp-label']": "WhatsApp",
+        "[data-i18n='whatsapp-value']": "+201011868629"
+      }
+    };
+
+    const enDefaults = {};
+
+    function updateLanguage(lang) {
+      if (!translations[lang] && lang !== 'en') return;
+      currentLanguage = lang;
+      localStorage.setItem('portfolio-lang', lang);
+      const isRTL = lang === 'ar';
+      document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', lang);
+      langDropdownBtn.querySelector('span').textContent = lang.toUpperCase();
+      langItems.forEach(item => item.classList.toggle('active', item.getAttribute('data-lang') === lang));
+      const dict = translations[lang] || {};
+      
+      if (lang === 'en') {
+        for (const [selector, originalText] of Object.entries(enDefaults)) {
+          const el = document.querySelector(selector);
+          if (el) el.innerHTML = originalText;
+        }
+        document.querySelector('.logo').innerHTML = 'Mohamed<span>Abdou</span>';
+      } else {
+        for (const selector of Object.keys(dict)) {
+          const els = document.querySelectorAll(selector);
+          els.forEach(el => {
+            if (el && !enDefaults[selector]) enDefaults[selector] = el.innerHTML;
+            if (el) el.innerHTML = dict[selector];
+          });
+        }
+        if (dict.logo) document.querySelector('.logo').innerHTML = dict.logo;
+      }
+
+      // Populate Dynamic Content
+      const videoCont = document.getElementById('videos-container');
+      const articleCont = document.getElementById('articles-container');
+      
+      if (videoCont && articleCont) {
+        videoCont.innerHTML = '';
+        articleCont.innerHTML = '';
+
+        const typeLabels = {
+          en: { video: "Video Tutorial", article: "Article", watch: "Watch Video", read: "Read Article" },
+          ar: { video: "درس فيديو", article: "مقال", watch: "مشاهدة الفيديو", read: "قراءة المقال" },
+          de: { video: "Video-Tutorial", article: "Artikel", watch: "Video ansehen", read: "Artikel lesen" }
+        };
+
+        const activeLabels = typeLabels[lang] || typeLabels.en;
+
+        // Render Videos
+        contentData[lang].videos.forEach(vid => {
+          const card = document.createElement('div');
+          card.className = 'learning-card';
+          card.innerHTML = `
+            <span class="card-type card-type-video">${activeLabels.video}</span>
+            <h3>${vid.title}</h3>
+            <p>${vid.desc}</p>
+            <a href="${vid.url}" target="_blank" class="btn-outline btn-watch-video">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+              <span class="btn-label">${activeLabels.watch}</span>
+            </a>
+          `;
+          videoCont.appendChild(card);
+        });
+
+        // Render Articles
+        contentData[lang].articles.forEach(art => {
+          const card = document.createElement('div');
+          card.className = 'learning-card';
+          card.innerHTML = `
+            <span class="card-type card-type-article">${activeLabels.article}</span>
+            <h3>${art.title}</h3>
+            <p>${art.desc}</p>
+            <a href="${art.url}" target="_blank" class="btn-outline btn-read-article">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span class="btn-label">${activeLabels.read}</span>
+            </a>
+          `;
+          articleCont.appendChild(card);
+        });
+      }
+
+      // Handle PDF card type specifically if not in dict
+      const pdfType = document.querySelector('.card-type-pdf');
+      if (pdfType) {
+        pdfType.textContent = lang === 'ar' ? 'دليل PDF' : lang === 'de' ? 'PDF-Leitfaden' : 'PDF Guide';
+      }
+    }
+
+    // Tab Interface Logic
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+    langDropdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langDropdownContent.classList.toggle('show');
+    });
+    langItems.forEach(item => {
+      item.addEventListener('click', () => {
+        updateLanguage(item.getAttribute('data-lang'));
+        langDropdownContent.classList.remove('show');
+      });
+    });
+    document.addEventListener('click', () => langDropdownContent.classList.remove('show'));
+
+    // Scroll Animations
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('appear');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+    faders.forEach(fader => appearOnScroll.observe(fader));
+
+    // Initialize
+    updateLanguage(currentLanguage);
+  </script>
+</body>
+</html>
